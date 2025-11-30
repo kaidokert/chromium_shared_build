@@ -296,7 +296,7 @@ if (custom_toolchain != "") {
 # Windows build hack
 # EXPERIMENTAL: Enable Windows build support.
 declare_args() {
-  is_experimental_win_build_base = true
+  is_experimental_win_build_base = false
 }
 
 

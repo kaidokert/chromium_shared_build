@@ -296,7 +296,7 @@ if (custom_toolchain != "") {
 # Windows build hack
 # EXPERIMENTAL: Enable Windows build support.
 declare_args() {
-  is_experimental_win_build_base = true
+  is_experimental_win_build_base = false
 }
 
 
@@ -566,7 +566,14 @@ foreach(_target_type,
       if (!defined(inputs)) {
         inputs = []
       }
-      if (is_clang && !is_experimental_win_build_base) {
+      if (!defined(deps)) {
+        deps = []
+      }
+      if (!defined(public_deps)) {
+        public_deps = []
+      }
+      if (is_clang) {
+      # if (is_clang && !is_experimental_win_build_base) {
         # When clang is used, some target may use clang module. This dependency
         # is required for things to work, regardless of whether the libc++
         # module is used in this target or not.
@@ -577,7 +584,8 @@ foreach(_target_type,
       }
 
       if (!defined(use_libcxx_modules)) {
-        use_libcxx_modules = is_clang && !is_experimental_win_build_base
+        # use_libcxx_modules = is_clang && !is_experimental_win_build_base
+        use_libcxx_modules = is_clang
       }
 
       if (filter_include(
@@ -687,7 +695,8 @@ foreach(_target_type,
         public_deps = []
       }
 
-      if (is_clang && !is_experimental_win_build_base) {
+      if (is_clang) {
+      # if (is_clang && !is_experimental_win_build_base) {
         # When clang is used, some target may use clang module. This dependency
         # is required for things to work, regardless of whether the libc++
         # module is used in this target or not.
@@ -718,7 +727,8 @@ foreach(_target_type,
         use_libcxx_modules = false
       }
 
-      if (use_libcxx_modules && !is_experimental_win_build_base) {
+      if (use_libcxx_modules) {
+      # if (use_libcxx_modules && !is_experimental_win_build_base) {
         # Add a dependency needed for Clang modules builds.
         deps += [ "//buildtools/third_party/libc++:all_modules" ]
       }

@@ -288,7 +288,7 @@ config("runtime_library") {
 # manually override this config for their compiles.
 config("winver") {
   defines = [
-    "NTDDI_VERSION=NTDDI_WIN11_GE",
+    "NTDDI_VERSION=0x0A00000C",
 
     # We can't say `=_WIN32_WINNT_WIN10` here because some files do
     # `#if WINVER < 0x0600` without including windows.h before,
@@ -679,7 +679,10 @@ config("unicode") {
 # to have a separate config for it. Remove this config from your target to
 # get the "bloaty and accommodating" version of windows.h.
 config("lean_and_mean") {
-  defines = [ "WIN32_LEAN_AND_MEAN" ]
+  defines = [
+    "WIN32_LEAN_AND_MEAN",
+    "NOGDI",
+  ]
 }
 
 # Nominmax --------------------------------------------------------------------
